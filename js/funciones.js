@@ -16,7 +16,7 @@ function cargarUniversidades_actualizado()
 	"\n<td> <a href='&&'> &&</a></td>"+
 	"\n<td> <img src='https://api.qrserver.com/v1/create-qr-code/?size=150x50&data=&&' /> </td>"+
 	"\n</tr>";
-	fetch(url, {method:"GET", headers: { origin:"dominio.com" }}).then(response=>response.json()).then(response=>{
+	fetch(url).then(response=>response.json()).then(response=>{
 
 		for (var i = 0; i < response.length; i++) {
 			m+=fila.replace("@@",response[i].name).replaceAll("&&",response[i].web_pages[0]);
